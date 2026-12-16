@@ -5,10 +5,10 @@ export default function MainFrame() {
    <div
   className="relative w-full h-[100svh] min-h-[600px] overflow-hidden"
   style={{
-    background:
-      "radial-gradient(ellipse at 50% 75%, #3953FF 0%, #061AA7 30%, #010F75 65%, #04041E 100%)",
+    // background:
+    //   "radial-gradient(ellipse at 50% 75%, #3953FF 0%, #061AA7 30%, #010F75 65%, #04041E 100%)",
 
-    border: "1px solid rgba(220, 230, 255, 0.35)",
+    // border: "1px solid rgba(220, 230, 255, 0.35)",
 
     boxShadow:
       "inset 0 0 30px 7px rgba(220, 230, 255, 0.55), inset 0 0 65px rgba(40, 80, 255, 0.18)"
