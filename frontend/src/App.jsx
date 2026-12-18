@@ -111,7 +111,7 @@ style={{
       <Hero />
       <About />
       <Events />
-      <Teams />
+      
       <Blog />
       <Faqs />
       </>
