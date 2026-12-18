@@ -5,7 +5,8 @@ import './App.css';
 import About from './About.jsx';
 import Teams from './Teams.jsx';
 import Events from './Events.jsx';
-import Faqs from './Faqs.jsx';
+import Blog from './Blog.jsx';
+import Faqs from './Faqs.jsx'
 import {  Routes, Route , Link  } from 'react-router-dom';
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -40,11 +41,12 @@ style={{
 
     {/* DESKTOP NAVIGATION */}
     <nav className="hidden items-center gap-5 md:flex lg:gap-9">
-      <a href="#about" className="text-sm text-white hover:text-blue-300">About</a>
+      <a href="/" className="text-sm text-white hover:text-blue-300">Home</a>
+      <a href="/#about" className="text-sm text-white hover:text-blue-300">About</a>
     <Link to="/teams" className="text-sm text-white hover:text-blue-300"> Teams </Link>
-      <a href="#events" className="text-sm text-white hover:text-blue-300">Events</a>
-      <a href="#blog" className="text-sm text-white hover:text-blue-300">Blog</a>
-      <a href="#faqs" className="text-sm text-white hover:text-blue-300">FAQs</a>
+      <a href="/#events" className="text-sm text-white hover:text-blue-300">Events</a>
+      <a href="/#blog" className="text-sm text-white hover:text-blue-300">Blog</a>
+      <a href="/#faqs" className="text-sm text-white hover:text-blue-300">FAQs</a>
     </nav>
 
     {/* RIGHT SIDE BUTTONS */}
@@ -68,6 +70,7 @@ style={{
   {menuOpen && (
     <nav className="mt-4 flex flex-col gap-4 rounded-xl border border-white/20 bg-[#050B3A]/95 p-5 shadow-xl backdrop-blur-lg md:hidden">
       {[
+        ["Home","#home"],
         ["About", "#about"],
         ["Teams", "/teams"],
         ["Events", "#events"],
@@ -108,6 +111,8 @@ style={{
       <Hero />
       <About />
       <Events />
+      <Teams />
+      <Blog />
       <Faqs />
       </>
     }

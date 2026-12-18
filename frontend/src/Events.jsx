@@ -1,48 +1,49 @@
 import { useState }  from 'react';
 import ImageSlider from './imageSlider.jsx'
 
-function Events(){
-const slides = [
-    {url:"./winter.png", text:"Winter Hackathon"},
-    {url:"./autumn.png", text:"Autumn Hackathon"},
-    {url:"./summer.png", text:"Summer Hackathon"},
-   ]
+function Events() {
+  const slides = [
+    { url: "/winter.png", text: "Winter Hackathon" },
+    { url: "/autumn.png", text: "Autumn Hackathon" },
+    { url: "/summer.png", text: "Summer Hackathon" },
+  ];
 
-   const containerStyles = {
-    
-    width: '600px',
-    height: '45vh',
-    margin: '0 auto'
-   };
-return(
-   <div 
-   id="events"
-   className='relative flex w-full h-[100svh] min-h-[100svh] items-center justify-center px-5 py-24 '
-   style={{
-    boxShadow:" inset 0 0 30px 7px rgba(220, 230, 255, 0.55), inset 0 0 65px rgba(40, 80, 255, 0.18)"
-   }}>
-<h1
-  
-  className="mt-25 text-center flex-col items-center font-sans text-4xl font-semibold text-white sm:text-5xl md:text-6xl xl:text-7xl"
->
-Past Events
-</h1>
-<div>
-  <div  className='relative flex  h-[100svh] min-h-[80svh] flex-col items-center px-5 pt-25 pb-12 ' style={containerStyles}>
-<ImageSlider slides = {slides}/>
-  </div>
+  return (
+    <section
+      id="events"
+      className="
+        relative flex min-h-[100svh] w-full
+        flex-col items-center justify-center
+        gap-8 px-5 pt-28 pb-12
+        sm:gap-10 sm:px-8
+        lg:gap-12 lg:px-12
+      "
+    >
+      <h1
+        className="
+          text-center font-sans font-semibold text-white
+          text-4xl
+          sm:text-5xl
+          md:text-6xl
+          xl:text-7xl
+        "
+      >
+        Past Events
+      </h1>
 
-</div>
-<div>
-  
-</div>
-
-
-    
- </div>
-  
-);
-
+      <div
+        className="
+          relative h-[55svh] min-h-[280px] max-h-[560px]
+          w-[85vw] max-w-[520px]
+          sm:w-[80vw] sm:max-w-[600px]
+          lg:max-w-[700px]
+        "
+      >
+        <ImageSlider slides={slides} />
+      </div>
+    </section>
+  );
 }
 
 export default Events;
+

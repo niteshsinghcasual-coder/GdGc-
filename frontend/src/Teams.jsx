@@ -1,5 +1,8 @@
+
 export default function Teams() {
+
   return (
+  
 
    
     <section
@@ -12,6 +15,7 @@ export default function Teams() {
         lg:px-12
       "
     >
+      
       <div className="flex flex-col items-center gap-4 mb-16 sm:mb-20">
       {/* this is organizer */}
       <h2 className="

@@ -2,7 +2,7 @@ import { useState } from 'react';
 export default function MainFrame() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-   <div
+   <div id='home'
   className="relative w-full h-[100svh] min-h-[600px] overflow-hidden"
   style={{
     // background:
@@ -10,8 +10,8 @@ export default function MainFrame() {
 
     // border: "1px solid rgba(220, 230, 255, 0.35)",
 
-    boxShadow:
-      "inset 0 0 30px 7px rgba(220, 230, 255, 0.55), inset 0 0 65px rgba(40, 80, 255, 0.18)"
+    // boxShadow:
+    //  "inset 0 0 30px 7px rgba(220, 230, 255, 0.55), inset 0 0 65px rgba(40, 80, 255, 0.18)"
   }}
 >
 

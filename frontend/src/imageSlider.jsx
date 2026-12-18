@@ -19,7 +19,7 @@ const ImageSlider = ({slides}) => {
     const leftArrowStyles = {
         position:'absolute',
         top:'50%',
-        tranform: 'translate(0, -50%)',
+        transform: 'translateY(-50%)',
         left:'32px',
         fontSize: '45px',
         color:'white',
@@ -29,7 +29,7 @@ const ImageSlider = ({slides}) => {
     const rightArrowStyles = {
         position:'absolute',
         top:'50%',
-        tranform: 'translate(0, -50%)',
+        transform: 'translateY(-50%)',
         right:'32px',
         fontSize: '45px',
         color:'white',
@@ -51,21 +51,43 @@ const ImageSlider = ({slides}) => {
     const toWebsite = () =>{
         <a href='www.google.com'></a>
     }
-    return (
-        <div className='flex justify-center items-center' style={sliderStyles}>
-            <div className='shadow-black/50' style={leftArrowStyles} onClick={goToPrev}>《 </div>
-            <div style={rightArrowStyles} onClick={goToNext}>》 </div>
-            <div style={slideStyles} onClick={toWebsite}>
-                <div>
-                   <p className="mt-95 text-center font-poppins text-xl font-semibold text-black sm:text-2xl">
-  {slides[currentIndex].text}
-</p>
+   return (
+  <div className="relative flex h-full w-full flex-col items-center">
 
-  <div style={slideStyles}></div>
+    <div className="relative min-h-0 w-full flex-1">
 
-                </div>
-                </div>
-        </div>
-    );
+      <button
+        type="button"
+        style={leftArrowStyles}
+        onClick={goToPrev}
+      >
+        《
+      </button>
+
+      <button
+        type="button"
+        style={rightArrowStyles}
+        onClick={goToNext}
+      >
+        》
+      </button>
+
+      <a
+        href="https://your-external-website.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block h-full w-full"
+      >
+        <div style={slideStyles}></div>
+      </a>
+
+    </div>
+
+    <p className="mt-3 text-center font-poppins text-base font-semibold text-white sm:text-xl md:text-2xl">
+      {slides[currentIndex].text}
+    </p>
+
+  </div>
+);
 }
 export default ImageSlider;
