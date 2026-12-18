@@ -1,10 +1,16 @@
 import { useState } from 'react';
+
 import Hero from './hero.jsx';
 import './App.css';
-import About from './About.jsx'
+import About from './About.jsx';
+import Teams from './Teams.jsx';
+import Events from './Events.jsx';
+import Faqs from './Faqs.jsx';
+import {  Routes, Route , Link  } from 'react-router-dom';
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
+   
     <main 
     className="min-h-screen w-full"
 
@@ -17,7 +23,7 @@ style={{
 }}
 >
   {/* RESPONSIVE NAVBAR */}
-<header className="absolute top-0 left-0 z-50 w-full px-4 py-5 sm:px-8 lg:px-12">
+<header className="fixed top-0 left-0 z-50 w-full px-4 py-5 sm:px-8 lg:px-12">
   <div className="mx-auto flex w-full max-w-[1276px] items-center justify-between">
 
     {/* LOGO */}
@@ -35,7 +41,7 @@ style={{
     {/* DESKTOP NAVIGATION */}
     <nav className="hidden items-center gap-5 md:flex lg:gap-9">
       <a href="#about" className="text-sm text-white hover:text-blue-300">About</a>
-      <a href="#teams" className="text-sm text-white hover:text-blue-300">Teams</a>
+    <Link to="/teams" className="text-sm text-white hover:text-blue-300"> Teams </Link>
       <a href="#events" className="text-sm text-white hover:text-blue-300">Events</a>
       <a href="#blog" className="text-sm text-white hover:text-blue-300">Blog</a>
       <a href="#faqs" className="text-sm text-white hover:text-blue-300">FAQs</a>
@@ -63,12 +69,23 @@ style={{
     <nav className="mt-4 flex flex-col gap-4 rounded-xl border border-white/20 bg-[#050B3A]/95 p-5 shadow-xl backdrop-blur-lg md:hidden">
       {[
         ["About", "#about"],
-        ["Teams", "#teams"],
+        ["Teams", "/teams"],
         ["Events", "#events"],
         ["Blog", "#blog"],
         ["FAQs", "#faqs"],
       ].map(([name, link]) => (
-        <a
+        name === "Teams" ? (
+        <Link 
+
+          key={name}
+          to="/teams"
+          onClick={() => setMenuOpen(false)}
+          className ="text-sm text-white hover:text-blue-300"
+          >
+            {name}
+          </Link>
+      ) : (
+         <a
           key={name}
           href={link}
           onClick={() => setMenuOpen(false)}
@@ -76,13 +93,29 @@ style={{
         >
           {name}
         </a>
+      )
+       
       ))}
     </nav>
   )}
 </header>
+   <Routes>
+    <Route
+    path="/"
+    element = {
+      <>
+
       <Hero />
       <About />
+      <Events />
+      <Faqs />
+      </>
+    }
+    />
+    <Route path="/teams" element={<Teams />} />
+   </Routes>
     </main>
+    
   );
 }
 
