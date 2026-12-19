@@ -2,6 +2,7 @@ import { useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import Hero from './hero.jsx';
 import './App.css';
+import Profile from './Profile.jsx'
 import About from './About.jsx';
 import Teams from './Teams.jsx';
 import Events from './Events.jsx';
@@ -127,6 +128,7 @@ style={{
     
     <Route path="/login" element={<Login />} />
     <Route path="/signup" element={<Signup />} />
+    <Route path="./profile" element={<Profile/>} />
     
    </Routes>
     </main>

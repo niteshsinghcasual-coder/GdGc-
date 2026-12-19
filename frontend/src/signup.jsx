@@ -44,8 +44,8 @@ function Singup(){
             <input type="text" placeholder="Enter the Name" name="name" className="w-full rounded-lg border border-gray-300 px-3 py-3"></input>
             </div>
              <div className="flex flex-col gap-2">
-            <label htmlFor="email">Name</label>
-            <input type="email" placeholder="Enter the email" name="name" className="w-full rounded-lg border border-gray-300 px-3 py-3"></input>
+            <label htmlFor="email">Email</label>
+            <input type="email" placeholder="Enter the email" name="email" className="w-full rounded-lg border border-gray-300 px-3 py-3"></input>
             </div>
           
                 <div className="flex flex-col gap-2">
@@ -66,7 +66,7 @@ function Singup(){
             <input type="text" placeholder="Enter reason " name="reason" className="w-full rounded-lg border border-gray-300 px-3 py-3"></input>
             </div>
               <div className="flex flex-col gap-2">
-            <label htmlFor="password">Name</label>
+            <label htmlFor="password">Password</label>
             <input type="password" placeholder="Enter the Name" name="password" className="w-full rounded-lg border border-gray-300 px-3 py-3" required minLength={8}></input>
             </div>
             <button type="submit" className="sm:col-span-2 w-full rounded-lg bg-[#007BFF] py-3 font-semibold text-white transition hover:bg-blue-700">Sign Up</button>

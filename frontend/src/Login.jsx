@@ -1,7 +1,31 @@
+import { supabase } from './lib/supabaseClient';
+import { useNavigate } from 'react-router-dom';
+
 import { Link } from 'react-router-dom'
 import {useState} from 'react';
 function Login(){
+  const navigate = useNavigate();
     const [isLogin,setIsLogin] = useState(true);
+    const [email, setEmail] = useState('');
+const [password, setPassword] = useState('');
+  async function handleLogin() {
+  if (!email.trim() || !password) {
+    alert('Please enter email and password');
+    return;
+  }
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: email.trim(),
+    password: password
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  navigate('/profile');
+}
     return(
         
         <div  style={{
@@ -93,14 +117,16 @@ color: !isLogin ? 'white' : '#111', } }
                             marginBottom: '10px',
                             border: '1px solid #ddd',
                             borderRadius: '5px',}}
-                            type='email' placeholder='email'/>
+                            type='email' placeholder='email' value={email}
+                            onChange={(e) => setEmail(e.target.value)}/>
                         <input style={{  
                             padding: '10px',
                             marginBottom: '10px',
                             border: '1px solid #ddd',
                             borderRadius: '5px',
                         }}
-                            type='password' placeholder='password'/>
+                            type='password' placeholder='password' value={password}
+                            onChange={(e) => setPassword(e.target.value)}/>
                          <button   style={{
                           
   width: '100%',
@@ -115,7 +141,8 @@ color: !isLogin ? 'white' : '#111', } }
   cursor: 'pointer',
   
 
-}}>Login</button>
+}} onClick={handleLogin}
+type="button" >Login</button>
                             <Link to='/signup' style={ {
                             textAlign: 'center',
                              color: '#087BFF',
