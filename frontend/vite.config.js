@@ -7,5 +7,5 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  base: process.env.Vite_base_path || "/GdGc-",
+  base: process.env.Vite_base_path || "/",
 })

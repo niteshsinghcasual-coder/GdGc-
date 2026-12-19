@@ -1,15 +1,18 @@
+import { useLocation } from 'react-router-dom';
 import { useState } from 'react';
-
 import Hero from './hero.jsx';
 import './App.css';
 import About from './About.jsx';
 import Teams from './Teams.jsx';
 import Events from './Events.jsx';
 import Blog from './Blog.jsx';
-import Faqs from './Faqs.jsx'
+import Faqs from './Faqs.jsx';
+import Login from './Login.jsx';
+import Signup from './signup.jsx'
 import {  Routes, Route , Link  } from 'react-router-dom';
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
   return (
    
     <main 
@@ -47,14 +50,16 @@ style={{
       <a href="/#events" className="text-sm text-white hover:text-blue-300">Events</a>
       <a href="/#blog" className="text-sm text-white hover:text-blue-300">Blog</a>
       <a href="/#faqs" className="text-sm text-white hover:text-blue-300">FAQs</a>
+      
+      
     </nav>
 
     {/* RIGHT SIDE BUTTONS */}
     <div className="flex items-center gap-3">
-      <button className="rounded-full bg-[#007BFF] px-4 py-2.5 text-xs text-white sm:px-7 sm:py-3 sm:text-sm">
+      <Link to = "/login" className="rounded-full bg-[#007BFF] px-4 py-2.5 text-xs text-white sm:px-7 sm:py-3 sm:text-sm">
         SIGN UP
-      </button>
-
+      </Link>
+    
       {/* MOBILE MENU BUTTON */}
       <button
         type="button"
@@ -114,10 +119,15 @@ style={{
       
       <Blog />
       <Faqs />
+      
       </>
     }
     />
     <Route path="/teams" element={<Teams />} />
+    
+    <Route path="/login" element={<Login />} />
+    <Route path="/signup" element={<Signup />} />
+    
    </Routes>
     </main>
     
